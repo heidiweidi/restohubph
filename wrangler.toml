@@ -1,10 +1,16 @@
-# Only needed for the local `npm run preview` / `npm run deploy` scripts —
-# a Cloudflare Pages project connected to a Git repo (the setup this project
-# uses) is configured entirely in the dashboard and does not read this file.
+# Cloudflare's Git-connected build pipeline auto-detects this file and
+# runs `npx wrangler deploy` (the unified Workers-with-assets command),
+# NOT the older `wrangler pages deploy` — so this must use the `[assets]`
+# table, not the legacy `pages_build_output_dir` key that command reads.
+# There is no Worker script (`main`) here: this is a pure static site, so
+# assets-only is enough.
 #
-# `name` must match your actual Cloudflare Pages project name if you use
-# `npm run deploy` for a manual push. Rename it here to match, or run
-# `wrangler pages deploy out --project-name=<your-project-name>` directly.
-name = "restohub-website"
-pages_build_output_dir = "out"
-compatibility_date = "2026-08-22"
+# `name` should match the project name shown in the Cloudflare dashboard —
+# rename it here if it doesn't.
+name = "restohubph"
+compatibility_date = "2026-08-24"
+
+[assets]
+directory = "./out"
+# Serve out/404.html for any unmatched path, same as classic Pages did.
+not_found_handling = "404-page"
