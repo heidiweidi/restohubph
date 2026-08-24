@@ -1,0 +1,10 @@
+# Only needed for the local `npm run preview` / `npm run deploy` scripts —
+# a Cloudflare Pages project connected to a Git repo (the setup this project
+# uses) is configured entirely in the dashboard and does not read this file.
+#
+# `name` must match your actual Cloudflare Pages project name if you use
+# `npm run deploy` for a manual push. Rename it here to match, or run
+# `wrangler pages deploy out --project-name=<your-project-name>` directly.
+name = "restohub-website"
+pages_build_output_dir = "out"
+compatibility_date = "2026-08-22"
